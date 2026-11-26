@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing Experiment · Flagsmith</title>
+  <style>
+    :root { --bg:#0f1220; --card:#181c30; --line:#2a3050; --fg:#eef0fa; --mute:#9aa3c7; --acc:#6c5ce7; --ok:#2ecc9a; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background:var(--bg); color:var(--fg); }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
+    h1 { text-align:center; font-size: 2.2rem; margin: 0 0 8px; }
+    .sub { text-align:center; color:var(--mute); margin-bottom: 28px; }
+    .toggle { display:flex; justify-content:center; gap:6px; margin-bottom:32px; }
+    .toggle button { background:var(--card); color:var(--mute); border:1px solid var(--line); padding:10px 20px; border-radius:999px; cursor:pointer; font-size:1rem; }
+    .toggle button.on { background:var(--acc); color:#fff; border-color:var(--acc); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:20px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; }
+    .card.pop { border-color:var(--acc); }
+    .price { font-size:2.4rem; font-weight:700; margin:12px 0 2px; }
+    .note { color:var(--mute); font-size:.85rem; min-height:1.2em; }
+    ul { padding-left:18px; color:var(--mute); line-height:1.8; }
+    .cta { width:100%; margin-top:16px; padding:12px; border:0; border-radius:10px; background:var(--acc); color:#fff; font-size:1rem; cursor:pointer; }
+    .toast { text-align:center; margin-top:20px; color:var(--ok); min-height:1.4em; }
+    .debug { margin-top:40px; padding:14px 18px; border:1px dashed var(--line); border-radius:12px; color:var(--mute); font-size:.85rem; display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap; }
+    .debug button { background:none; border:1px solid var(--line); color:var(--fg); padding:6px 12px; border-radius:8px; cursor:pointer; }
+    code { color:var(--fg); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
