@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "simulate": "node --env-file=.env simulate.mjs"
+    "simulate": "node --env-file=.env simulate.mjs",
+    "pilot": "node --env-file=.env agent/pilot.mjs"
   },
   "dependencies": {
     "@flagsmith/flagsmith": "^12.4.0",

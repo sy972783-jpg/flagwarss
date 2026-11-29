@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useFlagsmith, useExperiment } from '@flagsmith/flagsmith/react';
 import { getUserId } from './user.js';
 
-const FLAG = 'pricing_default_plan'; // control value: "monthly", variation key: "annual"
+const FLAG = 'annual_first_pricing_test'; // control value: "monthly", variation key: "annual"
 const PLANS = [
   { name: 'Starter', monthly: 12, features: ['1 project', 'Basic analytics', 'Email support'] },
   { name: 'Pro', monthly: 29, pop: true, features: ['10 projects', 'Advanced analytics', 'Priority support'] },
@@ -18,12 +18,12 @@ export default function App() {
 
   if (!flag) return <div className="wrap sub">Loading…</div>;
 
-  const variant = flag.value === 'annual' ? 'annual' : 'monthly';
+  const variant = flag.value === 'annual_first' ? 'annual' : 'monthly';
   const billing = picked ?? variant;
 
   const checkout = (plan) => {
     // Primary metric (must match the metric's event name exactly, case-sensitive)
-    flagsmith.trackEvent('checkout_clicked');
+    flagsmith.trackEvent('checkout_button_click');
     // Secondary metric: did people actually choose annual?
     if (billing === 'annual') flagsmith.trackEvent('annual_checkout_clicked');
     setToast(`Checkout started for ${plan.name} (${billing}) — demo only`);
