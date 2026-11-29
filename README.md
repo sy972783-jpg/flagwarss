@@ -56,3 +56,53 @@ You can also set up an experiment with Flagsmith's own coding-agent prompt in Cl
 - The planner chooses flag, value and event names. They must match what the app uses, so check the plan before approving.
 - Rolling out the winner is done from the Flagsmith dashboard. The agent only recommends.
 - Free LLM model names change often. If you get a "model not found" error, set `LLM_MODEL` to a current model.
+
+## Agent Skill: flagsmith-experiment-pilot (Track 4)
+
+An Agent Skill that takes a coding agent through a whole Flagsmith experiment with the Flagsmith CLI: plan, approval, create, start, read results. It never creates, starts or rolls out anything without your explicit approval, and it stops with the exact error if a step fails.
+
+Skill file: `skill/flagsmith-experiment-pilot/SKILL.md`
+
+### Setup for Claude Code
+1. Install the Flagsmith CLI (v2+), then log in and bind the project:
+
+       npm install -g @flagsmith/cli
+       flagsmith login
+       flagsmith init --project <project> --environment <env key>
+
+2. Connect a warehouse to the environment (required for results):
+   https://docs.flagsmith.com/experimentation/connect-a-warehouse
+3. Copy the skill into your project, so Claude Code can find it:
+
+       mkdir -p .claude/skills/flagsmith-experiment-pilot
+       cp skill/flagsmith-experiment-pilot/SKILL.md .claude/skills/flagsmith-experiment-pilot/SKILL.md
+
+   To use it in every project, copy it to `~/.claude/skills/flagsmith-experiment-pilot/` instead.
+4. Start Claude Code in the project folder (`claude`) and check the skill is loaded:
+
+       What skills do you have available?
+
+   `flagsmith-experiment-pilot` should be in the list.
+
+### Ask something
+You do not need to name the skill. Describe the test in plain words:
+
+- "I want to A/B test whether the button text 'Start free trial' gets more clicks than 'Get started' on my pricing page, using Flagsmith."
+- "Set up an experiment for annual-first vs monthly-first pricing. Success is a checkout click."
+- "Check the results of my running Flagsmith experiment and tell me if there is a winner."
+
+### What to expect
+1. It asks what you want to test, what counts as success, and Cloud or local.
+2. It checks the CLI version and that a warehouse is connected. If not, it stops and tells you.
+3. It shows a plan (hypothesis, flag, metric, 50/50 split, rough sample size) and waits for your approval.
+4. After approval it creates the flag and variation with the CLI, then the metric and experiment through the API. Nothing is started yet.
+5. It shows the code changes and waits for approval, then starts the experiment and confirms the status is `running`.
+6. For results it refreshes and reads them, and says "inconclusive" when win probability is under about 95%. A winner is rolled out only after you approve.
+
+### Token use
+The skill keeps CLI output small with `--json` and `--jq`. Token count for one full demo run: [T] tokens, measured with `/context` in Claude Code. [Fill in only after you measure it.]
+
+### Notes
+- Tested in Claude Code: [yes/no, date]. [Write "no" if you have not run it.]
+- A new experiment needs a new flag name. A flag that already has an experiment is locked.
+- Event names in your app must match the metric exactly (case-sensitive), or no conversions are counted.
